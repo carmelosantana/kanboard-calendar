@@ -9,18 +9,17 @@
 .cal-layout { display: flex; gap: 1rem; align-items: flex-start; }
 .cal-unscheduled { flex: 0 0 200px; background: transparent; border: none; padding: 0 1rem 0 0; }
 .cal-unscheduled h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted-foreground, #888); margin: 0.15rem 0 0.6rem; }
-/* Soften the FullCalendar grid: faint hairlines instead of heavy borders, and a
-   subtle (not olive) "today" tint. FullCalendar v6 reads these CSS variables. */
+/* FullCalendar v6 reads these aliases for its grid and event surfaces. */
 .cal-calendar {
     flex: 1 1 auto;
     background: transparent;
     color: var(--card-foreground, #1a1a1a);
     padding: 0;
-    --fc-border-color: color-mix(in srgb, currentColor 12%, transparent);
-    --fc-today-bg-color: color-mix(in srgb, currentColor 5%, transparent);
-    --fc-neutral-bg-color: transparent;
-    --fc-page-bg-color: transparent;
-    --fc-event-border-color: transparent;
+    --fc-border-color: var(--border, color-mix(in srgb, currentColor 12%, transparent));
+    --fc-today-bg-color: var(--highlight, color-mix(in srgb, currentColor 5%, transparent));
+    --fc-neutral-bg-color: var(--background, transparent);
+    --fc-page-bg-color: var(--background, transparent);
+    --fc-event-border-color: var(--border, transparent);
 }
 /* Drop the outer frame; keep only the light internal gridlines. */
 .cal-calendar .fc-scrollgrid { border: none; }
@@ -35,18 +34,21 @@
 .cal-ev { display: flex; align-items: center; gap: 0.3rem; overflow: hidden; padding: 1px 2px; }
 .cal-ev-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .cal-ev-badge { font-size: 0.68rem; opacity: 0.8; flex: 0 0 auto; }
-.cal-ev-proj { padding: 0 0.4em; border-radius: 999px; background: rgba(0,0,0,0.14); opacity: 0.9; }
-.cal-ev-avatar { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; font-size: 0.6rem; font-weight: 700; background: rgba(0,0,0,0.16); color: inherit; }
+.cal-ev-proj { padding: 0 0.4em; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); opacity: 0.9; }
+.cal-ev-avatar { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 1.25em; height: 1.25em; border-radius: 50%; font-size: 0.6rem; font-weight: 700; background: color-mix(in srgb, currentColor 16%, transparent); color: inherit; }
 /* Month-grid pills carry the task's (pastel) color as background — force dark,
    readable text there, matching Kanboard's own board. List/agenda rows sit on
    the theme surface, so they keep the inherited theme text color. */
 .cal-calendar .fc-daygrid-event { border-radius: 5px; }
-.cal-calendar .fc-daygrid-event .cal-ev { color: #1f2933; }
-.cal-calendar .fc-daygrid-event .cal-ev-avatar { background: rgba(0,0,0,0.14); }
+.cal-calendar .fc-daygrid-event .cal-ev {
+    color: var(--foreground, #1f2933);
+    color: light-dark(var(--foreground, #1f2933), var(--card, #1f2933));
+}
+.cal-calendar .fc-daygrid-event .cal-ev-avatar { background: color-mix(in srgb, currentColor 14%, transparent); }
 /* Overdue: a solid left bar reads more clearly than a full outline. */
 .cal-calendar .fc-daygrid-event.cal-ev-overdue { box-shadow: inset 3px 0 0 0 var(--destructive, #c0392b); }
 .cal-ev-overdue { outline: 1px solid color-mix(in srgb, var(--destructive, #c0392b) 55%, transparent); outline-offset: -1px; }
-.cal-popover { position: absolute; z-index: 9000; min-width: 200px; max-width: 320px; background: var(--card, #fff); color: var(--card-foreground, #1a1a1a); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 0.5rem); box-shadow: 0 8px 24px rgba(0,0,0,0.25); padding: 0.6rem 0.75rem; }
+.cal-popover { position: absolute; z-index: 9000; min-width: 200px; max-width: 320px; background: var(--card, #fff); color: var(--card-foreground, #1a1a1a); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 0.5rem); box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.25)); padding: 0.6rem 0.75rem; }
 .cal-pop-title { font-weight: 600; margin-bottom: 0.35rem; }
 .cal-pop-row { font-size: 0.85rem; }
 .cal-pop-link { display: inline-block; margin-top: 0.4rem; }

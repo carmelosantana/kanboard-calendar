@@ -2,6 +2,11 @@
 
 All notable changes to the CalendarPlugin will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+- FullCalendar colors and the calendar popover shadow follow Harbor 2.3.0 design tokens, with fallbacks for installs without Harbor.
+
 ## 1.2.2 — 2026-11-17
 
 ### Fixed
