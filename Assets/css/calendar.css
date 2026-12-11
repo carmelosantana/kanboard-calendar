@@ -1,14 +1,17 @@
-.cal-filterbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.5rem; margin-bottom: 0.75rem; padding: 0; background: transparent; border: none; }
-.cal-filterbar label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; font-weight: 600; color: var(--muted-foreground, #555); }
-.cal-filterbar select { min-width: 140px; font-size: 0.875rem; border: 1px solid var(--border, #ccc); border-radius: 0.25rem; padding: 0.2rem 0.35rem; background: var(--card, #fff); }
+.cal-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; padding: 0; background: transparent; border: none; }
+.cal-filterbar label { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--muted-foreground, #555); }
+.cal-filterbar select { min-width: 140px; margin: 0 0.5rem 0 0; font-size: 0.875rem; border: 1px solid var(--border, #ccc); border-radius: 6px; padding: 0.2rem 0.35rem; background: var(--card, #fff); }
 .cal-filterbar select[multiple] { height: 72px; }
 /* Must out-specify `.cal-filterbar label` (which sets column layout for the
    select groups), so qualify with the element selector too. */
-.cal-filterbar label.cal-filterbar__checkbox { flex-direction: row; align-items: center; gap: 0.35rem; font-size: 0.875rem; font-weight: normal; margin-top: 0.5rem; cursor: pointer; }
+.cal-filterbar label.cal-filterbar__checkbox { flex-direction: row; align-items: center; gap: 0.4rem; min-height: 2rem; font-size: 0.875rem; font-weight: normal; color: var(--foreground, #1f2933); cursor: pointer; }
+.cal-filterbar label.cal-filterbar__checkbox input { margin: 0; }
+/* The calendar has its own filters, so the project header keeps its tabs and menu but not the task search. */
+.project-header .filter-box-component { display: none; }
 .cal-root { margin-top: 0.5rem; }
 .cal-layout { display: flex; gap: 1rem; align-items: flex-start; }
 .cal-unscheduled { flex: 0 0 200px; background: transparent; border: none; padding: 0 1rem 0 0; }
-.cal-unscheduled h3 { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted-foreground, #888); margin: 0.15rem 0 0.6rem; }
+.cal-unscheduled h3 { font-size: 0.8125rem; font-weight: 500; color: var(--muted-foreground, #888); margin: 0.5rem 0 0.6rem; }
 /* FullCalendar v6 reads these aliases for its grid and event surfaces. */
 .cal-calendar {
     flex: 1 1 auto;
@@ -16,20 +19,50 @@
     color: var(--card-foreground, #1a1a1a);
     padding: 0;
     --fc-border-color: var(--border, color-mix(in srgb, currentColor 12%, transparent));
-    --fc-today-bg-color: var(--highlight, color-mix(in srgb, currentColor 5%, transparent));
+    --fc-today-bg-color: var(--secondary, color-mix(in srgb, currentColor 5%, transparent));
     --fc-neutral-bg-color: var(--background, transparent);
     --fc-page-bg-color: var(--background, transparent);
     --fc-event-border-color: var(--border, transparent);
+    --fc-button-bg-color: var(--card, transparent);
+    --fc-button-border-color: var(--border, color-mix(in srgb, currentColor 20%, transparent));
+    --fc-button-text-color: var(--foreground, inherit);
+    --fc-button-hover-bg-color: var(--secondary, color-mix(in srgb, currentColor 8%, transparent));
+    --fc-button-hover-border-color: var(--border, color-mix(in srgb, currentColor 20%, transparent));
+    --fc-button-active-bg-color: var(--secondary, color-mix(in srgb, currentColor 12%, transparent));
+    --fc-button-active-border-color: var(--border, color-mix(in srgb, currentColor 20%, transparent));
 }
+/* Quiet outline controls in the suite's sizes instead of FullCalendar's dark slabs. */
+.cal-calendar.fc .fc-toolbar.fc-header-toolbar { margin-bottom: 0.75rem; }
+.cal-calendar.fc .fc-toolbar-title { font-size: 1.125rem; font-weight: 600; }
+.cal-calendar.fc .fc-button { display: inline-flex; align-items: center; height: 2rem; padding: 0 0.75rem; border-radius: 6px; font-size: 0.875rem; font-weight: 500; line-height: 1; text-transform: capitalize; box-shadow: none; }
+.cal-calendar.fc .fc-button:focus { box-shadow: none; }
+.cal-calendar.fc .fc-button:focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 1px; }
+.cal-calendar.fc .fc-button-primary:not(:disabled).fc-button-active { color: var(--foreground, inherit); font-weight: 600; box-shadow: none; }
+.cal-calendar.fc .fc-button-primary:not(:disabled):is(:hover, :active) { color: var(--foreground, inherit); }
+.cal-calendar.fc .fc-prev-button, .cal-calendar.fc .fc-next-button { justify-content: center; width: 2rem; padding: 0; font-size: 1.125rem; }
+.cal-calendar.fc .fc-col-header-cell-cushion { padding: 0.375rem 0.25rem; font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground, #888); }
+.cal-calendar.fc .fc-daygrid-day-number { padding: 0.375rem 0.5rem; font-size: 0.8125rem; color: var(--muted-foreground, #888); }
+.cal-calendar.fc .fc-day-today .fc-daygrid-day-number { color: var(--foreground, inherit); font-weight: 600; }
+/* Phones: the toolbar wraps onto two rows instead of running off the side. */
+@media (max-width: 640px) {
+    .cal-calendar.fc .fc-toolbar.fc-header-toolbar { flex-wrap: wrap; gap: 0.5rem; }
+    .cal-calendar.fc .fc-toolbar-chunk:nth-child(2) { order: -1; flex: 1 0 100%; }
+    .cal-calendar.fc .fc-button { padding: 0 0.5rem; }
+    .cal-ev-badge { display: none; }
+    .cal-layout { flex-direction: column; }
+    .cal-unscheduled { flex: none; width: 100%; padding: 0; }
+    .cal-calendar { width: 100%; min-width: 0; }
+}
+/* Core's table margin and the theme's header hairline are meant for data tables, not FullCalendar's grid. */
+.cal-calendar table { margin: 0; }
+.cal-calendar :is(th, td) { box-shadow: none; background: transparent; }
+.cal-calendar.fc :is(.fc-timegrid-axis-cushion, .fc-timegrid-slot-label-cushion, .fc-list-event-time) { font-size: 0.75rem; color: var(--muted-foreground, #888); }
+.cal-calendar.fc .fc-list-table { font-size: 0.875rem; }
+.cal-calendar.fc .fc-list-day-cushion { padding: 0.375rem 0.75rem; font-size: 0.8125rem; font-weight: 500; }
 /* Drop the outer frame; keep only the light internal gridlines. */
 .cal-calendar .fc-scrollgrid { border: none; }
-.cal-calendar .fc .fc-scrollgrid-section > * { border-right: none; border-bottom: none; }
-/* CSP blocks FullCalendar's embedded icon font (data: URI), so the prev/next
-   chevrons render as tofu. Fall back to plain unicode glyphs in a normal font. */
-.cal-calendar .fc-icon { font-family: inherit; font-size: 1.1em; line-height: 1; }
-.cal-calendar .fc-icon-chevron-left::before { content: '\2039'; }
-.cal-calendar .fc-icon-chevron-right::before { content: '\203A'; }
-.cal-unscheduled-item { background: var(--card, #fff); border: 1px solid var(--border, #ddd); border-radius: calc(var(--radius, 0.5rem) - 2px); padding: 0.35rem 0.5rem; margin-bottom: 0.4rem; cursor: grab; font-size: 0.85rem; }
+.cal-calendar.fc .fc-scrollgrid-section > * { border-right: none; border-bottom: none; }
+.cal-unscheduled-item { background: var(--card, #fff); border: 1px solid var(--border, #ddd); border-radius: 6px; padding: 0.35rem 0.5rem; margin-bottom: 0.4rem; cursor: grab; font-size: 0.8125rem; }
 .cal-hide-unscheduled .cal-unscheduled { display: none; }
 .cal-ev { display: flex; align-items: center; gap: 0.3rem; overflow: hidden; padding: 1px 2px; }
 .cal-ev-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
@@ -40,7 +73,9 @@
    readable text there, matching Kanboard's own board. List/agenda rows sit on
    the theme surface, so they keep the inherited theme text color. */
 .cal-calendar .fc-daygrid-event { border-radius: 5px; }
-.cal-calendar .fc-daygrid-event .cal-ev {
+.cal-calendar .fc-daygrid-block-event { margin-bottom: 2px; padding: 1px 2px; }
+.cal-calendar .fc-daygrid-event .cal-ev,
+.cal-calendar .fc-timegrid-event .cal-ev {
     color: var(--foreground, #1f2933);
     color: light-dark(var(--foreground, #1f2933), var(--card, #1f2933));
 }
@@ -51,4 +86,4 @@
 .cal-popover { position: absolute; z-index: 9000; min-width: 200px; max-width: 320px; background: var(--card, #fff); color: var(--card-foreground, #1a1a1a); border: 1px solid var(--border, #ccc); border-radius: var(--radius, 0.5rem); box-shadow: var(--shadow-lg, 0 8px 24px rgba(0,0,0,0.25)); padding: 0.6rem 0.75rem; }
 .cal-pop-title { font-weight: 600; margin-bottom: 0.35rem; }
 .cal-pop-row { font-size: 0.85rem; }
-.cal-pop-link { display: inline-block; margin-top: 0.4rem; }
+.cal-pop-link { display: inline-block; margin-top: 0.4rem; font-size: 0.85rem; }

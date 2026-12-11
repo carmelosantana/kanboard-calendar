@@ -154,6 +154,13 @@
             height: 'auto',
             firstDay: 1,
             headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listMonth' },
+            // Text chevrons: the CSP refuses FullCalendar's icon font (a data: URI), so its glyphs never render.
+            buttonIcons: false,
+            buttonText: { prev: '\u2039', next: '\u203A' },
+            buttonHints: { prev: 'Previous $0', next: 'Next $0' },
+            // Due dates carry a time, and FullCalendar draws timed month events as bare dot rows. Draw them
+            // as blocks so every pill has the task colour its dark text is styled for.
+            eventDisplay: 'block',
             editable: true,
             droppable: true,
             eventResizableFromStart: false,

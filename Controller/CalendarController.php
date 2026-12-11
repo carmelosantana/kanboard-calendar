@@ -49,6 +49,7 @@ class CalendarController extends BaseController
         $project = $this->getProject(); // BaseController helper: loads + access-checks by project_id
         $this->response->html($this->helper->layout->app('CalendarPlugin:calendar/index', array(
             'title'           => $project['name'] . ' &gt; ' . t('Calendar'),
+            'project'         => $project,
             'project_id'      => (int) $project['id'],
             'projects'        => array(),
             'users'           => $this->projectUserRoleModel->getAssignableUsersList($project['id']),

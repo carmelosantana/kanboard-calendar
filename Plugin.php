@@ -43,6 +43,15 @@ class Plugin extends Base
 
         // Global nav link in the user dropdown.
         $this->hook->on('template:header:dropdown', ['template' => 'CalendarPlugin:calendar/nav']);
+
+        // Harbor's launcher and command palette list the calendar from this entry.
+        $this->hook->on('kit:apps', static fn (): array => [[
+            'id' => 'calendar.mine',
+            'label' => t('Calendar'),
+            'icon' => 'calendar',
+            'route' => ['CalendarController', 'show', 'plugin' => 'CalendarPlugin'],
+            'keywords' => ['schedule', 'due dates', 'agenda', 'month', 'week'],
+        ]]);
     }
 
     /**
