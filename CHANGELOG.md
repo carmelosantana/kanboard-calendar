@@ -2,6 +2,14 @@
 
 All notable changes to the CalendarPlugin will be documented in this file.
 
+## 1.4.0 — 2026-12-11
+
+- List Calendar in Harbor's app launcher.
+- Month events were invisible in dark themes.
+- The project calendar shows the project header.
+- The calendar no longer scrolls sideways on phones.
+- The toolbar uses Harbor's colours and 32px buttons.
+
 ## 1.3.0 — 2026-11-30
 
 ### Changed

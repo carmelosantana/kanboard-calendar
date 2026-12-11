@@ -1,5 +1,8 @@
 <?php /* No page-header heading here: Kanboard's app layout already renders the
    "<project> &gt; Calendar" title in the header, so a second <h2> just duplicated it. */ ?>
+<?php if (! empty($project)): // keep the project's view tabs and menu on its calendar ?>
+    <?= $this->projectHeader->render($project, 'CalendarController', 'project', false, 'CalendarPlugin') ?>
+<?php endif ?>
 <div id="cal-filterbar" class="cal-filterbar">
     <?php if (! empty($projects)): // hidden on per-project pages (auto-scoped) ?>
     <label for="cal-filter-project"><?= t('Project') ?></label>

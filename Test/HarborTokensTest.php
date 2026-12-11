@@ -8,7 +8,7 @@ class HarborTokensTest extends Base
 {
     private const KIT_TOKENS = [
         'background', 'border', 'card', 'card-foreground', 'destructive',
-        'foreground', 'highlight', 'muted-foreground', 'radius', 'shadow-lg',
+        'foreground', 'muted-foreground', 'radius', 'ring', 'secondary', 'shadow-lg',
     ];
 
     public function testOwnCssHexOnlyAsTokenFallbacks(): void
