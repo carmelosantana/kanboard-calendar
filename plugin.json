@@ -1,13 +1,14 @@
 {
     "name": "CalendarPlugin",
     "description": "Drag-and-drop calendar view: tasks by due date, across all projects or per project.",
-    "version": "1.4.0",
+    "version": "1.5.0",
     "author": "Carmelo Santana",
     "license": "MIT",
     "homepage": "https://github.com/carmelosantana/kanboard-calendar",
     "kanboard_version": ">=1.2.47",
     "php_version": ">=8.4",
     "recommends": [
-        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "Themes the calendar with suite design tokens" }
+        { "plugin": "Harbor", "min_version": "2.3.0", "reason": "Themes the calendar with suite design tokens" },
+        { "plugin": "McpServer", "min_version": "0.7.0", "reason": "lets agents read the agenda" }
     ]
 }

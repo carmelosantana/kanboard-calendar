@@ -1,0 +1,27 @@
+{
+    "plugin": "CalendarPlugin",
+    "version": "1.5.0",
+    "tools": [
+        {
+            "name": "calendar_agenda",
+            "title": "Calendar agenda of due tasks",
+            "description": "List tasks due between two dates across every active project you can open, soonest first, as CalendarPlugin's calendar shows them. Use it for questions such as what is due next week. For words or tags in one project use search_tasks, and for planned work times use TimeBlock. Administrators see all active projects. Read only: change a due date with task_write.",
+            "profiles": ["full", "admin"],
+            "readTokens": true,
+            "annotations": {"readOnlyHint": true},
+            "argumentSchemas": {
+                "from": {"type": "string", "maxLength": 10, "description": "First day, YYYY-MM-DD, in your Kanboard timezone."},
+                "to": {"type": "string", "maxLength": 10, "description": "Last day, inclusive, YYYY-MM-DD. At most 366 days after from."},
+                "project_id": {"type": "integer", "minimum": 1, "maximum": 2147483647, "description": "Only this project."},
+                "assignee_id": {"type": "integer", "minimum": 1, "maximum": 2147483647, "description": "Only tasks assigned to this user ID."},
+                "open_only": {"type": "boolean", "description": "Leave out closed tasks. Default true."},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 200, "description": "Default 50."},
+                "offset": {"type": "integer", "minimum": 0, "description": "The next_offset of the previous page."}
+            },
+            "actions": [
+                {"name": "list", "handler": "listDue", "params": {"required": ["from", "to"], "optional": ["project_id", "assignee_id", "open_only", "limit", "offset"]}, "errors": []}
+            ]
+        }
+    ],
+    "errors": {}
+}
