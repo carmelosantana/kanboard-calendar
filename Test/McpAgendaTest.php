@@ -187,6 +187,15 @@ class McpAgendaTest extends Base
         $this->assertSame(array('America/New_York', '2026-07-14T00:00:00-04:00'), array($reply['timezone'], $reply['tasks'][0]['due']));
     }
 
+    /** Catches: a last day without a midnight, whose shifted start would carry the next midnight into the range. */
+    public function testADayThatStartsAtOneEndsAtMidnight(): void
+    {
+        $inside = $this->task('First hour', '2026-03-08 05:00');
+        $this->task('Next midnight', '2026-03-09 04:00');
+        $this->signIn('viewer', 'America/Havana');
+        $this->assertSame(array($inside), $this->ids(array('from' => '2026-03-08', 'to' => '2026-03-08')));
+    }
+
     /** Catches: handing the text to strtotime(), which accepts relative words and rolls 31 February over. */
     public function testBadRangesAndBoundsAreRefused(): void
     {

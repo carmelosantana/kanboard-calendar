@@ -84,7 +84,7 @@ final class McpAgenda extends Base
             throw new InvalidArgumentException('to can be at most ' . self::MAX_DAYS . ' days after from.');
         }
 
-        return [$first->getTimestamp(), $last->modify('+1 day')->getTimestamp()];
+        return [$first->getTimestamp(), $last->modify('tomorrow')->getTimestamp()];
     }
 
     /** Midnight on a real day, or null. PHP would roll 31 February over, so the text must come back unchanged. */
