@@ -3,6 +3,7 @@
 namespace Kanboard\Plugin\CalendarPlugin;
 
 use Kanboard\Core\Plugin\Base;
+use Kanboard\Plugin\CalendarPlugin\Model\McpAgenda;
 
 class Plugin extends Base
 {
@@ -73,6 +74,12 @@ class Plugin extends Base
         return $path === 'calendar'
             || strpos($path, 'calendar/') === 0
             || preg_match('~^project/\d+/calendar$~', $path) === 1;
+    }
+
+    /** Local handlers behind mcp-tools.json, called by the McpServer plugin when it is installed. */
+    public function getMcpHandlers(): array
+    {
+        return array('listDue' => (new McpAgenda($this->container))->listDue(...));
     }
 
     public function getPluginName()        { return 'CalendarPlugin'; }

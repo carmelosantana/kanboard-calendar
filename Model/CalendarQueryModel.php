@@ -50,17 +50,35 @@ class CalendarQueryModel extends Base
     }
 
     /**
-     * @return array[] FullCalendar event objects
+     * Tasks due in [$rangeStart, $rangeEnd) that the user may see, by due date and then id.
+     *
+     * @param  int      $userId
+     * @param  array    $filters     project_ids, assignee_id, category_id, column_id, hide_completed
+     * @param  int      $rangeStart
+     * @param  int      $rangeEnd
+     * @param  int|null $limit       no limit by default
+     * @param  int      $offset
+     * @return array[] full task rows
      */
-    public function getEvents($userId, array $filters, $rangeStart, $rangeEnd)
+    public function dueTasks($userId, array $filters, $rangeStart, $rangeEnd, $limit = null, $offset = 0)
+    {
+        return $this->findDueTasks($this->filteredProjectIds($userId, $filters), $filters, $rangeStart, $rangeEnd, $limit, $offset);
+    }
+
+    /** The projects the user may access, narrowed to the project filter when there is one. */
+    private function filteredProjectIds($userId, array $filters)
     {
         $projectIds = $this->accessibleProjectIds($userId);
 
-        // If a project filter is set, intersect with what the user may access.
         if (! empty($filters['project_ids'])) {
             $projectIds = array_values(array_intersect($projectIds, array_map('intval', $filters['project_ids'])));
         }
 
+        return $projectIds;
+    }
+
+    private function findDueTasks(array $projectIds, array $filters, $rangeStart, $rangeEnd, $limit = null, $offset = 0)
+    {
         // Guard: empty id list must NOT match the whole table (PicoDb in([]) footgun).
         if (empty($projectIds)) {
             return array();
@@ -85,7 +103,33 @@ class CalendarQueryModel extends Base
             $query->eq(TaskModel::TABLE.'.is_active', TaskModel::STATUS_OPEN);
         }
 
-        $rows = $query->findAll();
+        return $query
+            ->asc(TaskModel::TABLE.'.date_due')
+            ->asc(TaskModel::TABLE.'.id')
+            ->offset($offset)
+            ->limit($limit)
+            ->findAll();
+    }
+
+    /** Whether an open task was due before today, in the current timezone. */
+    public function isOverdue(array $row)
+    {
+        $due = (int) $row['date_due'];
+
+        return $due > 0 && $due < mktime(0, 0, 0) && (int) $row['date_completed'] === 0 && (int) $row['is_active'] === TaskModel::STATUS_OPEN;
+    }
+
+    /**
+     * @return array[] FullCalendar event objects
+     */
+    public function getEvents($userId, array $filters, $rangeStart, $rangeEnd)
+    {
+        $projectIds = $this->filteredProjectIds($userId, $filters);
+        if (empty($projectIds)) {
+            return array();
+        }
+
+        $rows = $this->findDueTasks($projectIds, $filters, $rangeStart, $rangeEnd);
         $events = array();
         $rowsById = array();
         foreach ($rows as $row) {
@@ -162,8 +206,6 @@ class CalendarQueryModel extends Base
     {
         $due       = (int) $row['date_due'];
         $estimate  = (float) $row['time_estimated'];
-        $todayMidnight = mktime(0, 0, 0);
-        $overdue = $due > 0 && $due < $todayMidnight && (int) $row['date_completed'] === 0 && (int) $row['is_active'] === TaskModel::STATUS_OPEN;
 
         if ($estimate > 0) {
             $start = $due;
@@ -196,7 +238,7 @@ class CalendarQueryModel extends Base
                 'project'  => isset($row['project_name']) ? $row['project_name'] : '',
                 'column'   => isset($row['column_name']) ? $row['column_name'] : '',
                 'assignee' => $assignee,
-                'overdue'  => $overdue,
+                'overdue'  => $this->isOverdue($row),
                 'estimate' => $estimate,
             ),
         );

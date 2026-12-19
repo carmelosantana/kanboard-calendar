@@ -29,6 +29,18 @@ A drag-and-drop calendar view for Kanboard, enabling visual task management by d
 - Kanboard >= 1.2.47
 - PHP >= 8.4
 
+## MCP tools
+
+With the [McpServer](https://github.com/carmelosantana/kanboard-mcp-server) plugin 0.7.0 or later, agents can read what is due. Without it nothing changes.
+
+| Tool | Actions | Who |
+|---|---|---|
+| `calendar_agenda` | `list` | Any signed-in user, for the same projects as their calendar: their own active projects, or every active project for an administrator. Read-only tokens may call it. |
+
+- `list` returns tasks due between two days, 366 days at most, soonest first and in pages. Closed tasks are left out unless `open_only` is false.
+- Days are in the timezone of the account the token belongs to.
+- Only due tasks are listed, not events that other plugins add to the calendar. Descriptions are never returned.
+
 ## Cross-plugin: `calendarEventDecorators`
 
 CalendarPlugin exposes an optional extension point so other suite plugins can
