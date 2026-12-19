@@ -2,7 +2,7 @@
 
 All notable changes to the CalendarPlugin will be documented in this file.
 
-## 1.5.0 — Unreleased
+## 1.5.0 — 2026-12-19
 
 - Agents can list the tasks due between two dates across projects over MCP with `calendar_agenda`. Needs McpServer 0.7.0.
 
